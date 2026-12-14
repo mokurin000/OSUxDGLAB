@@ -2,9 +2,12 @@
 
 import asyncio
 import threading
-from pydglab_ws.server import DGLabWSServer
+
 from pydglab_ws import Channel, RetCode
+from pydglab_ws.server import DGLabWSServer
+
 import config
+
 
 class DGLabHandler:
     def __init__(self, status_callback, qr_callback):

@@ -1,9 +1,12 @@
 # tosu_handler.py
 
-import websocket
 import json
 import threading
+
+import websocket
+
 import config
+
 
 class TOSUHandler:
     def __init__(self, data_callback, status_callback):

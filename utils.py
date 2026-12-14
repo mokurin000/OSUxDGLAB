@@ -2,6 +2,7 @@
 
 import socket
 
+
 def get_local_ip():
     """获取本机局域网IP地址"""
     s = None

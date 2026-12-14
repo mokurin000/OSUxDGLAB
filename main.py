@@ -1,8 +1,7 @@
 # main.py (修改后)
 
-import customtkinter as ctk
-from ui import OSUApp
 from core import AppController
+from ui import OSUApp
 
 if __name__ == "__main__":
     # 1. 创建核心控制器

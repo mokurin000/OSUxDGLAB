@@ -1,17 +1,19 @@
 # ui.py (完全重写)
 
-import customtkinter as ctk
-from tkinter import filedialog
-from PIL import Image, ImageTk
-import qrcode
 import datetime
+import json
 import os
 import sys
-import json
 import threading
+from tkinter import filedialog
+
+import customtkinter as ctk
+import qrcode
+from PIL import Image
 
 import config
 import utils
+
 
 class OSUApp:
     def __init__(self, controller):
