@@ -550,8 +550,8 @@ class OSUApp:
             qr = qrcode.QRCode(version=1, box_size=10, border=4)
             qr.add_data(url)
             qr.make(fit=True)
-            img = qr.make_image(fill_color="black", back_color="white").resize((500, 500))
-            self.qr_photo = ImageTk.PhotoImage(img)
+            img = qr.make_image(fill_color="black", back_color="white").resize((300, 300))
+            self.qr_photo = ctk.CTkImage(img, size=(300, 300))
             self.add_log_entry("二维码已生成。点击左上角图标查看。")
         except Exception as e:
             self.add_log_entry(f"错误: 生成二维码失败 - {e}")
