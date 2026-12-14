@@ -1,26 +1,30 @@
 {
     "miss_mode_enabled": true,
-    "miss_waveform": "♂",
+    "miss_waveform": "挑逗1",
     "miss_channels": [
+        "A",
         "B"
     ],
     "pp_mode_enabled": true,
-    "pp_waveform": "挑逗2",
+    "pp_waveform": "信号灯",
     "pp_channels": [
+        "A",
         "B"
     ],
     "pp_threshold": 2.16,
     "combo_mode_enabled": true,
     "pp_reward_enabled": true,
     "combo_threshold": 50,
-    "pp_increase_threshold": 5.0,
+    "pp_increase_threshold": 10.2,
     "reward_combo_waveform": "压缩",
     "reward_combo_channels": [
-        "A"
+        "A",
+        "B"
     ],
     "reward_pp_waveform": "挑逗2",
     "reward_pp_channels": [
-        "A"
+        "A",
+        "B"
     ],
-    "test_waveform": "♂"
+    "test_waveform": "颗粒摩擦"
 }

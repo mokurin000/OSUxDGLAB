@@ -3,7 +3,7 @@
 import asyncio
 import threading
 
-from pydglab_ws import Channel, RetCode
+from pydglab_ws import Channel, RetCode, StrengthOperationType
 from pydglab_ws.server import DGLabWSServer
 
 import config
@@ -51,7 +51,10 @@ class DGLabHandler:
 
                 await self.client.bind()
                 self.is_connected = True
-                self.on_status_change("connected", f"已连接设备")
+                self.on_status_change("connected", "已连接设备")
+
+                asyncio.create_task(self.client.set_strength(Channel.A, StrengthOperationType.SET_TO, 20))
+                asyncio.create_task(self.client.set_strength(Channel.B, StrengthOperationType.SET_TO, 20))
 
                 async for data in self.client.data_generator():
                     if data == RetCode.CLIENT_DISCONNECTED:
@@ -73,24 +76,51 @@ class DGLabHandler:
 
     def send_pulses(self, channel_str, waveform_name):
         if not self.client or not self.is_connected:
+            print("DG-Lab 未连接")
+            return False
+
+        channel_str = channel_str.strip().upper()
+
+        if channel_str not in ("A", "B"):
+            print(f"无效通道: {channel_str}")
             return False
 
         pulse_data = config.PULSE_DATA.get(waveform_name)
+
         if not pulse_data:
-            print(f"错误: 无法找到波形 '{waveform_name}'")
+            print(f"找不到波形: {waveform_name}")
             return False
 
-        channel = Channel.A if channel_str.upper() == 'A' else Channel.B
-        
+        if not self.loop or not self.loop.is_running():
+            print("事件循环未运行")
+            return False
+
+        channel = Channel.A if channel_str == "A" else Channel.B
+
         try:
             future = asyncio.run_coroutine_threadsafe(
-                self.client.add_pulses(channel, *pulse_data), self.loop
+                self.client.add_pulses(channel, *pulse_data),
+                self.loop
             )
-            # We can optionally wait for the result, but for triggers it's better to be non-blocking
-            # future.result(timeout=1.0) 
+
+            print(
+                f"已提交发送任务: "
+                f"通道={channel_str}, 波形={waveform_name}"
+            )
+
+            def on_done(f):
+                try:
+                    f.result()
+                    print("发送协程执行完成")
+                except Exception as e:
+                    print(f"发送协程执行失败: {e}")
+
+            future.add_done_callback(on_done)
+
             return True
+
         except Exception as e:
-            print(f"发送波形到 DG-Lab 失败: {e}")
+            print(f"发送失败: {e}")
             return False
 
     def stop(self):
